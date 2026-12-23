@@ -1,0 +1,9 @@
+fastapi
+python-multipart
+python-dotenv
+llama-index-core
+llama-index-llms-groq
+llama-index-embeddings-huggingface
+sentence-transformers
+pypdf
+docx2txt
