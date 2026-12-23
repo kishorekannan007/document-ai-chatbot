@@ -23,6 +23,7 @@ export default function App() {
 
   async function uploadDocument(selectedFile) {
     if (!selectedFile) return;
+    const previousSessionId = sessionId;
     setError('');
     setUploading(true);
     setFile(selectedFile);
@@ -41,6 +42,15 @@ export default function App() {
         role: 'assistant',
         content: `Your document “${data.filename}” is ready. Ask me anything about its contents.`
       }]);
+      if (previousSessionId) {
+        try {
+          await axios.delete(`${API}/session/${previousSessionId}`);
+        } catch (e) {
+          if (e.response?.status !== 404) {
+            setError('The new document is ready, but the previous session could not be cleaned up.');
+          }
+        }
+      }
     } catch (e) {
       setError(e.response?.data?.detail || 'Upload failed. Check that the backend is running.');
       setFile(null);

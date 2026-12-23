@@ -4,7 +4,6 @@ python-multipart
 python-dotenv
 llama-index-core
 llama-index-llms-groq
-llama-index-embeddings-huggingface
-sentence-transformers
+llama-index-embeddings-google-genai
 pypdf
 docx2txt
